@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Outfit Suggestions</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #ffebf5;
+      background-size: cover;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: black;
+      margin-bottom: 30px;
+    }
+
+    .recommendation-header-card {
+      background-color: #ff69b4;
+      padding: 20px 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .combo-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .combo-card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 950px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .item-block {
+      width: 200px;
+    }
+
+    .item-block img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .item-label {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .shop-link {
+      margin-top: 8px;
+      display: inline-block;
+      background-color: #ff69b4;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .shop-link:hover {
+      background-color: #ff3c9f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="recommendation-header-card">
+    <h1>OUTFIT SUGGESTIONS</h1>
+  </div>
+
+  <div class="combo-container">
+    {% for outfit in outfits %}
+    <div class="combo-card">
+      <div class="item-block">
+        <img src="{{ url_for('static', filename='images/' + outfit['shirt']|string + '.jpg') }}" alt="Shirt">
+        <div class="item-label">Shirt</div>
+        <a class="shop-link" href="https://www.myntra.com/{{ outfit['shirt'] }}" target="_blank">BUY</a>
+      </div>
+      <div class="item-block">
+        <img src="{{ url_for('static', filename='images/' + outfit['pant']|string + '.jpg') }}" alt="Pant">
+        <div class="item-label">Pant</div>
+        <a class="shop-link" href="https://www.myntra.com/{{ outfit['pant'] }}" target="_blank">BUY</a>
+      </div>
+      <div class="item-block">
+        <img src="{{ url_for('static', filename='images/' + outfit['shoe']|string + '.jpg') }}" alt="Shoe">
+        <div class="item-label">Shoe</div>
+        <a class="shop-link" href="https://www.myntra.com/{{ outfit['shoe'] }}" target="_blank">BUY</a>
+      </div>
+      <div class="item-block">
+        <img src="{{ url_for('static', filename='images/' + outfit['accessory']|string + '.jpg') }}" alt="Accessory">
+        <div class="item-label">Accessory</div>
+        <a class="shop-link" href="https://www.myntra.com/{{ outfit['accessory'] }}" target="_blank">BUY</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

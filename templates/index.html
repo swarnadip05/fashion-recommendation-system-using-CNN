@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fashion Recommendation System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('static/bg-frs.png') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    .upload-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: 50px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .upload-card h2 {
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .upload-btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .upload-btn:hover {
+      background-color: #ff3c9f;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="upload-card">
+    <h2>Drop or Upload an Image</h2>
+    <form id="uploadForm" enctype="multipart/form-data" method="POST" action="/recommend">
+      <input type="file" name="file" id="imageUpload" class="hidden" accept="image/*" required>
+      <button type="button" class="upload-btn" onclick="document.getElementById('imageUpload').click()">Upload Image</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('imageUpload').addEventListener('change', function () {
+      if (this.files.length > 0) {
+        document.getElementById('uploadForm').submit();
+      }
+    });
+  </script>
+
+</body>
+</html>

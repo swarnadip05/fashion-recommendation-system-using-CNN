@@ -1,0 +1,99 @@
+<!-- recommendations.html (Rendered by Flask after /recommend) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendations</title>
+  <style>
+    body {
+      margin: 0;
+      font-family:Arial, Helvetica, sans-serif;
+      /* background: url('static/bg-frs.png') no-repeat center center fixed; */
+      background-color: #ffebf5;
+      background-size: cover;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: black;
+      margin-bottom: 30px;
+    }
+
+    .recommendation-header-card {
+
+  background-color: #ff69b4;
+  padding: 20px 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+    .images-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .image-box {
+      width: 240px;
+      text-align: center;
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .image-box img {
+      height: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .image-box button {
+      margin: 10px 5px 0;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff69b4;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .image-box button:hover {
+      background-color: #ff3c9f;
+    }
+  </style>
+</head>
+<body>
+<div class="recommendation-header-card">
+  <h1>RECOMMENDATIONS</h1>
+</div>
+  <div class="images-container">
+
+    {% for rec in recommendations %}
+    <div class="image-box">
+      <img src="{{ rec }}" alt="Recommendation">
+      <button onclick="goToSuggestions(this)">SUGGEST OUTFIT</button>
+    </div>
+    {% endfor %}
+  </div>
+
+</body>
+<script>
+  function goToSuggestions(button) {
+  const img = button.parentElement.querySelector('img');
+  const imgSrc = img.getAttribute('src');
+  const filename = imgSrc.split("\\").pop();     // e.g., '5981.jpg'
+  const id = filename.split('.')[0];            // e.g., '5981'
+  const baseUrl = window.location.origin;
+  window.location.href = `${baseUrl}/suggestions?id=${id}`;
+}
+
+</script>
+
+</html>
