@@ -1,0 +1,7 @@
+flask
+werkzeug
+numpy
+pandas
+scikit-learn
+tensorflow
+pillow

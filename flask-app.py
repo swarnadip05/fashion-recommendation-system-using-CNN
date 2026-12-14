@@ -160,18 +160,12 @@ def recommend():
     input_img_features = extract_features_from_images(filepath, model)
     distance, indices = neighbors.kneighbors([input_img_features])
 
-    recommendations =  [f"static/{filenames[indices[0][0]]}",
-                        f"static/{filenames[indices[0][1]]}",
-                        f"static/{filenames[indices[0][2]]}",
-                        f"static/{filenames[indices[0][3]]}",
-                        f"static/{filenames[indices[0][4]]}",
-                        f"static/{filenames[indices[0][5]]}",
-                        f"static/{filenames[indices[0][6]]}",
-                        f"static/{filenames[indices[0][7]]}",
-                        f"static/{filenames[indices[0][8]]}",
-                        f"static/{filenames[indices[0][9]]}"]
+    recommendations = [
+        "static/" + filenames[idx].replace("\\", "/").lstrip("/")
+        for idx in indices[0][:10]
+    ]
     print(recommendations)
-    return render_template('recommendations.html', upload_image_url=filepath, recommendations=recommendations)
+    return render_template('recommendations.html', upload_image_url=filepath.replace(os.sep, '/'), recommendations=recommendations)
 
 # FIXED ---------------------------------------------------------------------------------------------------------------
 

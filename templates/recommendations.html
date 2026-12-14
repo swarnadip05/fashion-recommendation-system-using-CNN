@@ -88,7 +88,7 @@
   function goToSuggestions(button) {
   const img = button.parentElement.querySelector('img');
   const imgSrc = img.getAttribute('src');
-  const filename = imgSrc.split("\\").pop();     // e.g., '5981.jpg'
+  const filename = imgSrc.split(/[\\/]/).pop();     // e.g., '5981.jpg'
   const id = filename.split('.')[0];            // e.g., '5981'
   const baseUrl = window.location.origin;
   window.location.href = `${baseUrl}/suggestions?id=${id}`;
